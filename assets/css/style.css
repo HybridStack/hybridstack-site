@@ -458,6 +458,15 @@ img, svg { display: block; }
   .contact-copy, .contact-channels { min-width: 0; }
   .email-button { font-size: .78rem; padding-inline: 16px; gap: 8px; }
 }
+@media (min-width: 901px) and (max-height: 980px) {
+  #about, #growth, #build { padding-top: 40px; padding-bottom: 40px; }
+  #growth .section-head, #build .section-head { margin-bottom: 16px; }
+  #growth .products-foot { margin-top: 14px; padding-top: 14px; }
+  #build .build-note { margin-top: 14px; padding: 10px 20px; }
+  #build .build-grid { gap: 12px; }
+  #build .section-title { font-size: clamp(1.9rem, 3.2vw, 2.6rem); }
+  #build { padding-top: 30px; padding-bottom: 30px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
