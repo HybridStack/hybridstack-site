@@ -1,0 +1,14 @@
+# Ignore OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Generated screenshots from local testing
+shots/
+*.png.tmp
+
+# No dependencies in this project, but keep the door shut
+node_modules/
+.env
+.env.local
