@@ -1,12 +1,12 @@
-# Cloudflare Pages redirects
+# Cloudflare redirects
 # Format: <from> <to> <status>
+#
+# NOTE: absolute URLs are NOT allowed on the right-hand side.
+# The asset router only accepts relative paths.
 
-# Force canonical host + HTTPS (belt and braces; Pages already serves HTTPS)
-https://www.hybridstack.dpdns.org/* https://hybridstack.dpdns.org/:splat 301
-
-# Old-style paths from the previous multi-page site → single-page anchors
 /about      /#about      301
 /projects   /#growth     301
 /apps       /#growth     301
 /portfolio  /#about      301
 /privacy    /#contact    301
+
