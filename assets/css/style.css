@@ -454,6 +454,10 @@ img, svg { display: block; }
   .capability { gap: 14px; }
   .hero-stats span { font-size: .74rem; }
 }
+@media (max-width: 360px) {
+  .contact-copy, .contact-channels { min-width: 0; }
+  .email-button { font-size: .78rem; padding-inline: 16px; gap: 8px; }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
