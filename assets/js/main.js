@@ -16,7 +16,7 @@
   var THEME_KEY = "hs-theme";
   var themeToggle = document.querySelector(".theme-toggle");
   var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  var theme = storageGet(THEME_KEY) || "light";
+  var theme = storageGet(THEME_KEY) || (prefersDark ? "dark" : "light");
   var themeColor = document.querySelector('meta[name="theme-color"]');
   function applyTheme(value) {
     root.setAttribute("data-theme", value);
