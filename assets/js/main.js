@@ -17,7 +17,12 @@
   var themeToggle = document.querySelector(".theme-toggle");
   var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
   var theme = storageGet(THEME_KEY) || (prefersDark ? "dark" : "light");
-  root.setAttribute("data-theme", theme);
+  var themeColor = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(value) {
+    root.setAttribute("data-theme", value);
+    if (themeColor) themeColor.setAttribute("content", value === "dark" ? "#0b1020" : "#f6f7fb");
+  }
+  applyTheme(theme);
 
   function syncToggle() {
     if (!themeToggle) return;
@@ -28,7 +33,7 @@
   if (themeToggle) {
     themeToggle.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
+      applyTheme(next);
       storageSet(THEME_KEY, next);
       syncToggle();
     });
