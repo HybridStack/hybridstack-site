@@ -387,7 +387,19 @@ img, svg { display: block; }
 .email-button { font-family: "DM Mono", monospace; font-size: .88rem; letter-spacing: -.01em; }
 .email-button svg { width: 18px; height: 18px; opacity: .8; }
 .copy-hint { display: block; margin-top: 10px; font-size: .74rem; color: #7f8aa9; }
-.contact-channels { align-self: center; }
+.contact-channels { align-self: start; display: flex; flex-direction: column; height: 100%; }
+.channels-note {
+  margin-top: auto; padding: 18px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, .13);
+}
+.channels-note-title {
+  display: block; font-family: "Space Grotesk", sans-serif; font-size: .8rem;
+  font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #a99cff;
+}
+.channels-note p { margin: 8px 0 0; font-size: .82rem; line-height: 1.6; color: var(--on-dark-muted); }
+:root:not([data-theme="dark"]) .channels-note { border-top-color: rgba(16, 24, 40, .12); }
+:root:not([data-theme="dark"]) .channels-note-title { color: #5b4bef; }
+:root:not([data-theme="dark"]) .channels-note p { color: #5d677c; }
 .contact-channels a {
   display: flex; justify-content: space-between; align-items: center;
   padding: 17px 0; border-bottom: 1px solid rgba(255, 255, 255, .13);
@@ -681,3 +693,5 @@ img, svg { display: block; }
 :root:not([data-theme="dark"]) .inline-copy,
 :root:not([data-theme="dark"]) .contact-cta-note a { color: #5b4bef; }
 :root:not([data-theme="dark"]) .form-hint { color: #5d677c; }
+.turnstile-slot { min-height: 0; }
+.turnstile-slot .cf-turnstile { max-width: 100%; }

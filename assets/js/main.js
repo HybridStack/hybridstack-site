@@ -36,6 +36,18 @@
       applyTheme(next);
       storageSet(THEME_KEY, next);
       syncToggle();
+      if (TURNSTILE_SITE_KEY && window.turnstile) {
+        var widget = document.querySelector("#turnstile-slot .cf-turnstile");
+        if (widget && turnstileWidgetId !== null) {
+          window.turnstile.remove(turnstileWidgetId);
+          turnstileReady = false;
+          turnstileWidgetId = window.turnstile.render(widget, {
+            sitekey: TURNSTILE_SITE_KEY,
+            theme: next === "dark" ? "dark" : "light",
+            callback: function () { turnstileReady = true; }
+          });
+        }
+      }
     });
   }
 
@@ -223,6 +235,33 @@
     });
   });
 
+  /* ---------- Turnstile: loads only when a site key is configured ---------- */
+  // Paste your Cloudflare Turnstile SITE KEY here (the public key, not the secret).
+  var TURNSTILE_SITE_KEY = "";
+  var turnstileReady = false;
+  var turnstileWidgetId = null;
+  function loadTurnstile() {
+    var slot = document.getElementById("turnstile-slot");
+    if (!slot || !TURNSTILE_SITE_KEY) return;
+    slot.hidden = false;
+    var widget = slot.querySelector(".cf-turnstile");
+    if (widget) widget.setAttribute("data-sitekey", TURNSTILE_SITE_KEY);
+    var script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    script.defer = true;
+    script.onload = function () {
+      if (!window.turnstile) return;
+      turnstileWidgetId = window.turnstile.render(widget, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: root.getAttribute("data-theme") === "dark" ? "dark" : "light",
+        callback: function () { turnstileReady = true; }
+      });
+    };
+    document.head.appendChild(script);
+  }
+  loadTurnstile();
+
   /* ---------- Contact form: compose an email in the visitor's mail app ---------- */
   var contactForm = document.getElementById("contact-form");
   if (contactForm) {
@@ -230,6 +269,10 @@
       event.preventDefault();
       if (!contactForm.checkValidity()) {
         contactForm.reportValidity();
+        return;
+      }
+      if (TURNSTILE_SITE_KEY && window.turnstile && !turnstileReady) {
+        showToast("Please complete the verification checkbox first");
         return;
       }
       var data = new FormData(contactForm);
@@ -240,6 +283,8 @@
       var message = String(data.get("message") || "").trim();
 
       var subject = "Project enquiry — " + type;
+      var tokenField = document.querySelector(".cf-turnstile-response");
+      var token = tokenField ? tokenField.value : "";
       var body = [
         "Hi Hybrid Stack,",
         "",
@@ -250,7 +295,9 @@
         "Email: " + email,
         "Project type: " + type,
         "Rough budget: " + budget
-      ].join("\n");
+      ];
+      if (token) body.push("Verification: completed");
+      body = body.join("\n");
 
       window.location.href = "mailto:hello@hybridstack.dpdns.org?subject=" +
         encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
