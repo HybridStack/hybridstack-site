@@ -388,6 +388,16 @@ img, svg { display: block; }
 .email-button svg { width: 18px; height: 18px; opacity: .8; }
 .copy-hint { display: block; margin-top: 10px; font-size: .74rem; color: #7f8aa9; }
 .contact-channels { align-self: start; display: flex; flex-direction: column; height: 100%; }
+.contact-channels a.social-pending { opacity: .62; }
+.contact-channels a.social-pending::after {
+  content: "soon"; font-family: "DM Mono", monospace; font-size: .62rem;
+  letter-spacing: .04em; text-transform: uppercase; margin-left: 8px;
+  padding: 2px 7px; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px;
+  color: #a9b3cd;
+}
+:root:not([data-theme="dark"]) .contact-channels a.social-pending::after {
+  border-color: rgba(16, 24, 40, .18); color: #5d677c;
+}
 .channels-note {
   margin-top: auto; padding: 18px 0 0;
   border-top: 1px solid rgba(255, 255, 255, .13);
@@ -693,5 +703,11 @@ img, svg { display: block; }
 :root:not([data-theme="dark"]) .inline-copy,
 :root:not([data-theme="dark"]) .contact-cta-note a { color: #5b4bef; }
 :root:not([data-theme="dark"]) .form-hint { color: #5d677c; }
-.turnstile-slot { min-height: 0; }
+.turnstile-slot { min-height: 0; max-width: 100%; overflow: hidden; }
 .turnstile-slot .cf-turnstile { max-width: 100%; }
+@media (max-width: 380px) {
+  .turnstile-slot { height: 66px; }
+  .turnstile-slot .cf-turnstile {
+    width: 300px; transform: scale(.9); transform-origin: top left;
+  }
+}
