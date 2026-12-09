@@ -232,7 +232,8 @@
         contactForm.reportValidity();
         return;
       }
-      var tokenField = contactForm.querySelector(".cf-turnstile-response");
+      var tokenField = contactForm.querySelector('[name="cf-turnstile-response"]') ||
+        contactForm.querySelector(".cf-turnstile-response");
       var token = tokenField ? tokenField.value : "";
       if (!token) {
         showToast("Please complete the verification checkbox first");
