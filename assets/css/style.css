@@ -703,6 +703,10 @@ img, svg { display: block; }
 :root:not([data-theme="dark"]) .inline-copy,
 :root:not([data-theme="dark"]) .contact-cta-note a { color: #5b4bef; }
 :root:not([data-theme="dark"]) .form-hint { color: #5d677c; }
+.honeypot {
+  position: absolute !important; left: -9999px !important; width: 1px !important;
+  height: 1px !important; overflow: hidden !important; opacity: 0 !important; pointer-events: none !important;
+}
 .turnstile-slot { min-height: 0; max-width: 100%; overflow: hidden; }
 .turnstile-slot .cf-turnstile { max-width: 100%; }
 @media (max-width: 380px) {

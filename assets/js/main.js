@@ -223,7 +223,7 @@
     });
   });
 
-  /* ---------- Contact form: compose an email in the visitor's mail app ---------- */
+  /* ---------- Contact form: POST to /api/contact, with mailto fallback ---------- */
   var contactForm = document.getElementById("contact-form");
   if (contactForm) {
     contactForm.addEventListener("submit", function (event) {
@@ -232,15 +232,20 @@
         contactForm.reportValidity();
         return;
       }
-      // Turnstile: require a completed widget token before proceeding.
-      // Server-side siteverify belongs in a backend handler; this static form has none,
-      // so the token is only checked for presence here (not trusted as verification).
       var tokenField = contactForm.querySelector(".cf-turnstile-response");
       var token = tokenField ? tokenField.value : "";
       if (!token) {
         showToast("Please complete the verification checkbox first");
         return;
       }
+
+      var submitButton = contactForm.querySelector('button[type="submit"]');
+      var originalLabel = submitButton ? submitButton.innerHTML : "";
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending…";
+      }
+
       var data = new FormData(contactForm);
       var name = String(data.get("name") || "").trim();
       var email = String(data.get("email") || "").trim();
@@ -248,28 +253,69 @@
       var budget = String(data.get("budget") || "Not specified").trim();
       var message = String(data.get("message") || "").trim();
 
-      var subject = "Project enquiry — " + type;
-      var body = [
-        "Hi Hybrid Stack,",
-        "",
-        message,
-        "",
-        "---",
-        "Name: " + name,
-        "Email: " + email,
-        "Project type: " + type,
-        "Rough budget: " + budget
-      ];
-      if (token) body.push("Verification: completed");
-      body = body.join("\n");
-
-      window.location.href = "mailto:hello@hybridstack.dpdns.org?subject=" +
-        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      showToast("Your email app should open with the details filled in");
-      // Tokens are single-use; reset so a retry can complete verification again.
-      if (window.turnstile) {
-        try { window.turnstile.reset(); } catch (e) { /* widget may not be ready */ }
+      function resetWidget() {
+        if (window.turnstile) {
+          try { window.turnstile.reset(); } catch (e) { /* widget may not be ready */ }
+        }
       }
+      function restoreButton() {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = originalLabel;
+        }
+      }
+      function mailtoFallback(reason) {
+        var subject = "Project enquiry — " + type;
+        var body = [
+          "Hi Hybrid Stack,", "", message, "", "---",
+          "Name: " + name, "Email: " + email,
+          "Project type: " + type, "Rough budget: " + budget,
+          "", "(Direct email fallback: " + reason + ")"
+        ].join("\n");
+        window.location.href = "mailto:hello@hybridstack.dpdns.org?subject=" +
+          encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+        showToast("Opening your email app instead — please press Send there");
+      }
+
+      fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          type: type,
+          budget: budget,
+          message: message,
+          "cf-turnstile-response": token
+        })
+      })
+        .then(function (response) {
+          return response.json().catch(function () { return {}; }).then(function (body) {
+            return { ok: response.ok, status: response.status, body: body };
+          });
+        })
+        .then(function (result) {
+          resetWidget();
+          if (result.ok && result.body.success) {
+            contactForm.reset();
+            showToast("Message sent — we'll be in touch soon");
+            restoreButton();
+          } else if (result.status === 403) {
+            showToast("Verification failed — please try again");
+            restoreButton();
+          } else if (result.status === 404 || result.status === 405) {
+            mailtoFallback("site email service not deployed");
+            restoreButton();
+          } else {
+            mailtoFallback(result.body.error || "service unavailable");
+            restoreButton();
+          }
+        })
+        .catch(function () {
+          resetWidget();
+          mailtoFallback("network error");
+          restoreButton();
+        });
     });
   }
 })();
