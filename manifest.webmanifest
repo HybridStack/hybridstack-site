@@ -1,15 +1,15 @@
 {
-  "name": "Hybrid Stack — Digital products, built with intent",
+  "name": "Hybrid Stack — Product engineering studio",
   "short_name": "Hybrid Stack",
-  "description": "The studio of Tariq Mahmood: full-stack engineering, considered interfaces, and practical tools for growth.",
+  "description": "Product engineering studio for web apps, PWAs and desktop tools.",
   "id": "/",
-  "start_url": "/?source=pwa",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
-  "background_color": "#0b1020",
-  "theme_color": "#0b1020",
+  "background_color": "#f6f7fb",
+  "theme_color": "#f6f7fb",
   "lang": "en",
   "dir": "ltr",
   "categories": ["business", "productivity", "developer"],
@@ -51,6 +51,12 @@
       "short_name": "Growth",
       "url": "/#growth",
       "description": "Products that help you acquire and keep clients"
+    },
+    {
+      "name": "Selected work",
+      "short_name": "Work",
+      "url": "/#work",
+      "description": "Products we have shipped"
     },
     {
       "name": "Contact",

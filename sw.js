@@ -1,9 +1,9 @@
-/* Hybrid Stack — simple offline-capable service worker */
-const CACHE_NAME = "hybridstack-v1";
+/* Hybrid Stack — offline-capable service worker (v2) */
+const CACHE_NAME = "hybridstack-v2";
 const PRECACHE_URLS = [
   "/",
-  "/assets/css/style.css",
-  "/assets/js/main.js",
+  "/assets/css/style.css?v=20261209",
+  "/assets/js/main.js?v=20261209",
   "/assets/img/favicon.svg",
   "/assets/img/icon-192.png",
   "/assets/img/icon-512.png",
@@ -35,10 +35,29 @@ self.addEventListener("activate", function (event) {
 
 self.addEventListener("fetch", function (event) {
   if (event.request.method !== "GET") return;
-  if (event.request.url.startsWith("https://fonts.googleapis.com") ||
-      event.request.url.startsWith("https://fonts.gstatic.com")) {
+  var url = event.request.url;
+  if (url.startsWith("https://fonts.googleapis.com") ||
+      url.startsWith("https://fonts.gstatic.com")) {
     return; // let the browser handle Google Fonts
   }
+
+  // Navigations: network first so returning visitors always get fresh HTML.
+  if (event.request.mode === "navigate") {
+    event.respondWith(
+      fetch(event.request).then(function (response) {
+        var copy = response.clone();
+        caches.open(CACHE_NAME).then(function (cache) {
+          cache.put("/", copy);
+        });
+        return response;
+      }).catch(function () {
+        return caches.match("/");
+      })
+    );
+    return;
+  }
+
+  // Static assets: cache first (URLs are versioned, so this stays safe).
   event.respondWith(
     caches.match(event.request).then(function (cached) {
       if (cached) return cached;

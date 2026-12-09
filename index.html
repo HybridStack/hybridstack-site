@@ -4,17 +4,26 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f6f7fb">
-  <meta name="description" content="Hybrid Stack is a product engineering studio founded by Tariq Mahmood — full-stack engineering, considered interfaces, and practical digital products.">
-  <title>Hybrid Stack — Build. Ship. Iterate.</title>
+  <meta name="description" content="Hybrid Stack is a product engineering studio for web apps, PWAs and desktop tools. Founded by Tariq Mahmood.">
+  <title>Hybrid Stack — Product engineering studio</title>
+  <script>
+    try {
+      var t = localStorage.getItem("hs-theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute("content", t === "dark" ? "#0b1020" : "#f6f7fb");
+    } catch (e) {}
+  </script>
   <link rel="canonical" href="https://hybridstack.dpdns.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hybrid Stack">
-  <meta property="og:title" content="Hybrid Stack — Build. Ship. Iterate.">
-  <meta property="og:description" content="Product engineering studio: full-stack engineering, considered interfaces, and tools that help you grow.">
+  <meta property="og:title" content="Hybrid Stack — Product engineering studio">
+  <meta property="og:description" content="Product engineering studio for web apps, PWAs and desktop tools. Build. Ship. Iterate.">
   <meta property="og:url" content="https://hybridstack.dpdns.org/">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Hybrid Stack — Build. Ship. Iterate.">
-  <meta name="twitter:description" content="Product engineering studio: full-stack engineering, considered interfaces, and tools that help you grow.">
+  <meta name="twitter:title" content="Hybrid Stack — Product engineering studio">
+  <meta name="twitter:description" content="Product engineering studio for web apps, PWAs and desktop tools. Build. Ship. Iterate.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -24,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,6 +52,7 @@
         <a class="nav-link" href="#about">About</a>
         <a class="nav-link" href="#growth">Growth</a>
         <a class="nav-link" href="#build">Build</a>
+        <a class="nav-link" href="#work">Work</a>
         <a class="nav-link" href="#contact">Contact</a>
       </nav>
 
@@ -67,7 +77,8 @@
     <a href="#about"><span>02</span>About</a>
     <a href="#growth"><span>03</span>Growth</a>
     <a href="#build"><span>04</span>Build</a>
-    <a href="#contact"><span>05</span>Contact</a>
+    <a href="#work"><span>05</span>Work</a>
+    <a href="#contact"><span>06</span>Contact</a>
   </nav>
 
   <main id="main">
@@ -259,11 +270,75 @@
       </div>
     </section>
 
+    <section class="section work" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">04 &mdash; Work</p>
+            <h2 class="section-title">Things we've<br><span>actually shipped.</span></h2>
+          </div>
+          <p class="section-intro">Three of our own products — the same engineering we bring to client work, live and open to inspect.</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="product-card reveal">
+            <div class="card-top">
+              <span class="product-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0-6 6v1a6 6 0 0 0 12 0V9a6 6 0 0 0-6-6Z"/><path d="M5 10H3v4h2m14-4h2v4h-2M12 15v6m-3 0h6"/></svg>
+              </span>
+              <span class="status status-live">Live demo</span>
+            </div>
+            <h3>WhisperForge</h3>
+            <p class="product-type">Transcription &amp; study tool</p>
+            <p class="product-desc">40+ language transcription with local AI study notes. PWA, Chrome extension and a React Native companion.</p>
+            <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span></div>
+            <div class="work-links">
+              <a href="https://whisperforge-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://github.com/HybridStack/whisperforge-app" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="card-top">
+              <span class="product-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+              </span>
+              <span class="status status-live">Live demo</span>
+            </div>
+            <h3>QuickCopy</h3>
+            <p class="product-type">PDF print layouts</p>
+            <p class="product-desc">Duplex-ready ID and document layouts in the browser. Installable PWA with an Android build.</p>
+            <div class="tags"><span>TypeScript</span><span>PWA</span></div>
+            <div class="work-links">
+              <a href="https://quick-copy-tau.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo <span aria-hidden="true">&#8599;</span></a>
+              <a href="https://github.com/HybridStack/QuickCopy" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </article>
+
+          <article class="product-card reveal">
+            <div class="card-top">
+              <span class="product-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5a2 2 0 0 1 2-2h2M16 3h2a2 2 0 0 1 2 2v2M20 17v2a2 2 0 0 1-2 2h-2M8 21H6a2 2 0 0 1-2-2v-2"/><rect x="6" y="7" width="12" height="10" rx="1.5"/></svg>
+              </span>
+              <span class="status status-live">Open source</span>
+            </div>
+            <h3>TenScan</h3>
+            <p class="product-type">ID card scanner &amp; PDF maker</p>
+            <p class="product-desc">Camera capture, edge detection and print-ready A4 sheets — entirely in the browser, no server or install.</p>
+            <div class="tags"><span>OpenCV.js</span><span>JavaScript</span></div>
+            <div class="work-links">
+              <a href="https://github.com/HybridStack/id-card-scanner" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact">
       <div class="contact-grid" aria-hidden="true"></div>
       <div class="container contact-inner">
         <div class="contact-copy reveal">
-          <p class="eyebrow eyebrow-light">04 &mdash; Contact</p>
+          <p class="eyebrow eyebrow-light">05 &mdash; Contact</p>
           <h2>Let's build<br><span>something useful.</span></h2>
           <p>Have a product in mind, a tool that needs rebuilding, or a tricky problem to untangle? Tell us what you're building.</p>
           <button class="button button-primary email-button" type="button" data-copy="hello@hybridstack.dpdns.org">
@@ -308,6 +383,6 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/main.js?v=20261209" defer></script>
 </body>
 </html>
