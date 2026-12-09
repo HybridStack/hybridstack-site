@@ -223,7 +223,7 @@
     });
   });
 
-  /* ---------- Contact form: POST to /api/contact, with mailto fallback ---------- */
+  /* ---------- Contact form: POST to contact Worker, with mailto fallback ---------- */
   var contactForm = document.getElementById("contact-form");
   if (contactForm) {
     contactForm.addEventListener("submit", function (event) {
@@ -277,7 +277,7 @@
         showToast("Opening your email app instead — please press Send there");
       }
 
-      fetch("/api/contact", {
+      fetch("https://hybridstack-contact.tariq51257.workers.dev", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -286,6 +286,7 @@
           type: type,
           budget: budget,
           message: message,
+          website: String(data.get("website") || ""),
           "cf-turnstile-response": token
         })
       })
