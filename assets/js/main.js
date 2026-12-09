@@ -222,4 +222,39 @@
       });
     });
   });
+
+  /* ---------- Contact form: compose an email in the visitor's mail app ---------- */
+  var contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!contactForm.checkValidity()) {
+        contactForm.reportValidity();
+        return;
+      }
+      var data = new FormData(contactForm);
+      var name = String(data.get("name") || "").trim();
+      var email = String(data.get("email") || "").trim();
+      var type = String(data.get("type") || "").trim();
+      var budget = String(data.get("budget") || "Not specified").trim();
+      var message = String(data.get("message") || "").trim();
+
+      var subject = "Project enquiry — " + type;
+      var body = [
+        "Hi Hybrid Stack,",
+        "",
+        message,
+        "",
+        "---",
+        "Name: " + name,
+        "Email: " + email,
+        "Project type: " + type,
+        "Rough budget: " + budget
+      ].join("\n");
+
+      window.location.href = "mailto:hello@hybridstack.dpdns.org?subject=" +
+        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      showToast("Your email app should open with the details filled in");
+    });
+  }
 })();

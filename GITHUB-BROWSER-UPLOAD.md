@@ -3,7 +3,7 @@
 No terminal, no Git commands. Everything below happens in your web browser.
 
 **What you'll upload:** the folder `github-upload` in your workspace.
-Full path: `C:\Users\AL MADINA COMPUTER\WorkBuddy AI\2026-12-03-16-16-10\github-upload`
+Path: `<project-folder>/github-upload`
 
 It contains 17 files, 301 KB total — already checked, all paths resolve correctly.
 
@@ -57,7 +57,7 @@ Press **Win + E** to open File Explorer.
 Paste this into the address bar and press Enter:
 
 ```
-C:\Users\AL MADINA COMPUTER\WorkBuddy AI\2026-12-03-16-16-10
+<project-folder>
 ```
 
 You'll see a folder named **`github-upload`**.

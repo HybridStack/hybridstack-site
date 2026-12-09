@@ -21,9 +21,30 @@
   <meta property="og:title" content="Hybrid Stack — Product engineering studio">
   <meta property="og:description" content="Product engineering studio for web apps, PWAs and desktop tools. Build. Ship. Iterate.">
   <meta property="og:url" content="https://hybridstack.dpdns.org/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://hybridstack.dpdns.org/assets/img/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hybrid Stack — product engineering studio for web apps, PWAs and desktop tools">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hybrid Stack — Product engineering studio">
   <meta name="twitter:description" content="Product engineering studio for web apps, PWAs and desktop tools. Build. Ship. Iterate.">
+  <meta name="twitter:image" content="https://hybridstack.dpdns.org/assets/img/og-cover.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Hybrid Stack",
+    "url": "https://hybridstack.dpdns.org/",
+    "description": "Product engineering studio for web apps, PWAs and desktop tools.",
+    "email": "hello@hybridstack.dpdns.org",
+    "founder": { "@type": "Person", "name": "Tariq Mahmood" },
+    "sameAs": [
+      "https://github.com/HybridStack",
+      "https://x.com/hybrid_stack",
+      "https://www.linkedin.com/in/chtariq"
+    ]
+  }
+  </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -115,9 +136,9 @@
 
       <div class="container">
         <div class="hero-stats reveal">
-          <div><strong>Since 2023</strong><span>Studio</span></div>
-          <div><strong>15+</strong><span>Products</span></div>
-          <div><strong>3</strong><span>Platforms</span></div>
+          <div><strong>Since 2023</strong><span>Building</span></div>
+          <div><strong>11</strong><span>Public repos</span></div>
+          <div><strong>3</strong><span>Shipped products</span></div>
           <div class="stats-motto">Build. Ship. Iterate.</div>
         </div>
       </div>
@@ -130,6 +151,7 @@
           <h2 class="section-title">Engineering with<br><span>intent, not noise.</span></h2>
           <p>Hybrid Stack is a small product engineering studio led by Tariq Mahmood. We work across the full stack to turn rough ideas into products people actually want to use: clear architecture, fast interfaces, and the small details that make software feel considered.</p>
           <p>Our focus is practical work — developer tools, focused productivity apps, and clean web experiences. No padding, no unnecessary complexity, just things that work well and hold up over time.</p>
+          <p class="about-note">Most client work stays in private repositories, so the public GitHub trail is newer than the work itself. Anonymised examples and references are available on request.</p>
           <div class="skill-list" aria-label="Core technologies">
             <span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Python</span><span>PostgreSQL</span>
           </div>
@@ -341,11 +363,43 @@
           <p class="eyebrow eyebrow-light">05 &mdash; Contact</p>
           <h2>Let's build<br><span>something useful.</span></h2>
           <p>Have a product in mind, a tool that needs rebuilding, or a tricky problem to untangle? Tell us what you're building.</p>
-          <button class="button button-primary email-button" type="button" data-copy="hello@hybridstack.dpdns.org">
-            <span>hello@hybridstack.dpdns.org</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"/></svg>
-          </button>
-          <span class="copy-hint">Click to copy the address</span>
+          <form class="contact-form" id="contact-form">
+            <div class="form-row">
+              <label>Your name
+                <input type="text" name="name" autocomplete="name" placeholder="How should we address you?" required>
+              </label>
+              <label>Email address
+                <input type="email" name="email" autocomplete="email" placeholder="you@company.com" required>
+              </label>
+            </div>
+            <div class="form-row">
+              <label>Project type
+                <select name="type" required>
+                  <option value="" disabled selected>Select one</option>
+                  <option>Web or brand site</option>
+                  <option>Web app / PWA</option>
+                  <option>Desktop app</option>
+                  <option>Internal tool</option>
+                  <option>Something else</option>
+                </select>
+              </label>
+              <label>Rough budget
+                <select name="budget">
+                  <option value="" disabled selected>Not sure yet</option>
+                  <option>Under $1,000</option>
+                  <option>$1,000 – $3,000</option>
+                  <option>$3,000 – $10,000</option>
+                  <option>Over $10,000</option>
+                </select>
+              </label>
+            </div>
+            <label>What are you building?
+              <textarea name="message" rows="3" placeholder="A sentence or two about the idea, timeline, and what success looks like." required></textarea>
+            </label>
+            <button class="button button-primary" type="submit">Open email with details <span aria-hidden="true">&#8594;</span></button>
+            <span class="form-hint">Opens your email app with everything filled in — nothing is stored here. Or copy the address: <button class="inline-copy" type="button" data-copy="hello@hybridstack.dpdns.org">hello@hybridstack.dpdns.org</button></span>
+          </form>
+          <p class="contact-cta-note">Every project is scoped individually. Share your range and we'll come back with a fixed quote — no hourly surprises. <a href="mailto:hello@hybridstack.dpdns.org?subject=15-minute%20intro%20call">Prefer a 15-minute intro call? &#8599;</a></p>
         </div>
         <div class="contact-channels reveal">
           <div class="contact-qr-card">
@@ -377,7 +431,7 @@
         <img class="brand-mark brand-mark-dark" src="assets/img/brand/logo-reverse.svg" alt="" aria-hidden="true">
         <span class="brand-name">Hybrid<span>Stack</span></span>
       </a>
-      <p>&copy; <span id="year">2026</span> Hybrid Stack. Built with care.</p>
+      <p>&copy; <span id="year">2026</span> Hybrid Stack. <a href="/privacy/">Privacy</a>.</p>
       <a class="back-top" href="#top">Back to top <span aria-hidden="true">&#8593;</span></a>
     </div>
   </footer>

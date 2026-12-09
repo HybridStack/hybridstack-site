@@ -9,14 +9,14 @@ Each part is independent: **Part A** gets the code online, **Part B** serves it,
 
 | Item | Value |
 |---|---|
-| Site folder | `C:\Users\AL MADINA COMPUTER\WorkBuddy AI\2026-12-03-16-16-10\hybridstack-site` |
+| Site folder | `<project-folder>/hybridstack-site` |
 | Domain | `hybridstack.dpdns.org` |
 | Domain DNS | Already on Cloudflare ✅ |
 | GitHub account | `HybridStack` (from your existing repo) |
 
 **Already done for you:** the folder is a standalone git repo with one commit on the `main` branch, containing all 16 site files plus `.gitignore`, `_headers` and `_redirects`.
 
-> ⚠️ **Important:** your Windows home folder (`C:\Users\AL MADINA COMPUTER`) is itself a git repository pointed at the old `HybridStack.github.io` repo. Never run `git add .` from your home folder — it would try to commit every dotfile on your machine. Always `cd` into `hybridstack-site` first. The commands below do this for you.
+> ⚠️ **Important:** your user home folder may itself be a git repository pointed at the old `HybridStack.github.io` repo. Never run `git add .` from your home folder — it would try to commit every dotfile on your machine. Always `cd` into `hybridstack-site` first. The commands below do this for you.
 
 ---
 
@@ -27,7 +27,7 @@ Each part is independent: **Part A** gets the code online, **Part B** serves it,
 Open **Git Bash** (installed with Git) and run:
 
 ```bash
-cd "C:/Users/AL MADINA COMPUTER/WorkBuddy AI/2026-12-03-16-16-10/hybridstack-site"
+cd "<project-folder>/hybridstack-site"
 ```
 
 Confirm you're in the right place — this should print the folder path:
@@ -289,7 +289,7 @@ Email Routing only **receives** and forwards. To reply *as* `hello@hybridstack.d
 
 ```bash
 # Go to the site folder (do this first, every session)
-cd "C:/Users/AL MADINA COMPUTER/WorkBuddy AI/2026-12-03-16-16-10/hybridstack-site"
+cd "<project-folder>/hybridstack-site"
 
 # One-time setup (already done)
 git init
