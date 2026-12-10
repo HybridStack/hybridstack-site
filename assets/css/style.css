@@ -435,6 +435,10 @@ img, svg { display: block; }
 }
 .contact-qr-link:hover { color: #a99cff; padding-left: 8px; text-decoration: none; }
 .contact-qr-link em { font-style: normal; color: #8e80ff; font-size: 1rem; }
+.contact-detail-stack { margin-top: 18px; }
+.contact-detail-stack .channels-note { margin-top: 0; }
+.contact-detail-stack .form-hint { margin-top: 12px; }
+.contact-detail-stack .contact-cta-note { margin-top: 12px; }
 .social-name { display: inline-flex; align-items: center; gap: 12px; }
 .social-badge {
   width: 32px; height: 32px; display: grid; place-items: center; flex: 0 0 auto;
