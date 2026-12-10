@@ -1,0 +1,62 @@
+# Hybrid Stack — Full Site Context
+
+> Product engineering studio building web apps, PWAs, and desktop tools.
+> Founded by Tariq Mahmood.
+
+## Identity
+
+- Name: Hybrid Stack
+- Founder: Tariq Mahmood
+- Website: https://hybridstack.dpdns.org
+- Contact: hello@hybridstack.dpdns.org
+- GitHub: https://github.com/HybridStack
+- X: https://x.com/hybrid_stack
+- LinkedIn: https://www.linkedin.com/in/chtariq
+
+## About
+
+Hybrid Stack is an independent product engineering studio focused on product thinking, interface craft, backend architecture, and reliable delivery. The studio builds brand websites, web applications, progressive web apps, internal tools, and cross-platform desktop applications.
+
+Core stack: TypeScript, React, Next.js, Node.js, Python, PostgreSQL, and Cloudflare Workers.
+
+## Services
+
+### Growth & Conversion
+High-converting landing pages, lead funnels, and client pipeline tools.
+
+### Product Engineering
+Brand websites, Progressive Web Apps (PWAs), and cross-platform desktop applications using Electron or Tauri.
+
+## Shipped Work
+
+- WhisperForge — audio transcription and AI-assisted study workspace.
+- QuickCopy — automated PDF print layout and formatting utility.
+- TenScan — privacy-first, in-browser document and ID scanner.
+
+## Contact
+
+- Contact form: https://hybridstack.dpdns.org/#contact
+- Email: hello@hybridstack.dpdns.org
+- WhatsApp: https://wa.me/923017322984
+- Privacy policy: https://hybridstack.dpdns.org/privacy/
+
+Response time: one working day. WhatsApp is fastest. Fixed quotes, no hourly billing.
+
+## Machine-Readable Endpoints
+
+- Short AI context: https://hybridstack.dpdns.org/llms.txt
+- Full AI context: https://hybridstack.dpdns.org/llms-full.txt
+- MCP discovery: https://hybridstack.dpdns.org/.well-known/mcp
+- MCP endpoint: https://hybridstack.dpdns.org/mcp
+- Studio profile API: https://hybridstack.dpdns.org/api/v1/profile
+- Services API: https://hybridstack.dpdns.org/api/v1/services
+- Case studies API: https://hybridstack.dpdns.org/api/v1/case-studies
+- Security contact: https://hybridstack.dpdns.org/.well-known/security.txt
+- Sitemap: https://hybridstack.dpdns.org/sitemap.xml
+
+## Policies
+
+- No analytics, advertising trackers, or advertising cookies.
+- Cloudflare may set a temporary security cookie when checking a request.
+- Theme preference is stored in the visitor's own browser local storage.
+- Contact form submissions are used only to respond to the enquiry.

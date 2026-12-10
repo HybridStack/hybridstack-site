@@ -15,6 +15,9 @@
 - [QuickCopy](https://hybridstack.dpdns.org/#work): Automated PDF print layout and formatting utility.
 - [TenScan](https://hybridstack.dpdns.org/#work): Privacy-first, in-browser document and ID scanner.
 
+## Full Context
+- [Full AI Context](https://hybridstack.dpdns.org/llms-full.txt): Expanded studio, service, work, contact, and policy details.
+
 ## Contact & Policies
 - [Contact Form](https://hybridstack.dpdns.org/#contact)
 - [Email](mailto:hello@hybridstack.dpdns.org)
