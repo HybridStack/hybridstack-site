@@ -10,19 +10,12 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="robots" content="index, follow">
-  <script>
-    try {
-      var t = localStorage.getItem("hs-theme");
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute("content", t === "dark" ? "#0b1020" : "#f6f7fb");
-    } catch (e) {}
-  </script>
+  <script src="/assets/js/theme.js"></script>
+  <link rel="alternate" type="text/plain" title="LLMs Information" href="/llms.txt">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css?v=20261209n">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261209o">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +38,7 @@
   </header>
 
   <main id="main">
-    <section class="section legal" style="padding-top:150px;">
+    <section class="section legal">
       <div class="container legal-inner">
         <p class="eyebrow">Legal</p>
         <h1 class="section-title">Privacy policy</h1>
@@ -92,6 +85,6 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=20261209n" defer></script>
+  <script src="/assets/js/main.js?v=20261209o" defer></script>
 </body>
 </html>

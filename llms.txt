@@ -1,0 +1,22 @@
+# Hybrid Stack
+> Product engineering studio building web apps, PWAs, and desktop tools.
+> Founded by Tariq Mahmood.
+
+## About
+- [About Hybrid Stack](https://hybridstack.dpdns.org/#about): Independent product engineering studio focused on product thinking, interface craft, backend architecture, and reliable delivery.
+- Core Stack: TypeScript, React, Next.js, Node.js, Python, PostgreSQL, Cloudflare Workers.
+
+## Services
+- [Growth & Conversion](https://hybridstack.dpdns.org/#growth): High-converting landing pages, lead funnels, and client pipeline tools.
+- [Product Engineering](https://hybridstack.dpdns.org/#build): Brand websites, Progressive Web Apps (PWAs), and cross-platform desktop applications (Electron / Tauri).
+
+## Shipped Work
+- [WhisperForge](https://hybridstack.dpdns.org/#work): Audio transcription and AI-assisted study workspace.
+- [QuickCopy](https://hybridstack.dpdns.org/#work): Automated PDF print layout and formatting utility.
+- [TenScan](https://hybridstack.dpdns.org/#work): Privacy-first, in-browser document and ID scanner.
+
+## Contact & Policies
+- [Contact Form](https://hybridstack.dpdns.org/#contact)
+- [Email](mailto:hello@hybridstack.dpdns.org)
+- [Privacy Policy](https://hybridstack.dpdns.org/privacy/)
+- [GitHub](https://github.com/HybridStack)

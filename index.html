@@ -6,15 +6,8 @@
   <meta name="theme-color" content="#f6f7fb">
   <meta name="description" content="Hybrid Stack is a product engineering studio for web apps, PWAs and desktop tools. Founded by Tariq Mahmood.">
   <title>Hybrid Stack — Product engineering studio</title>
-  <script>
-    try {
-      var t = localStorage.getItem("hs-theme");
-      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
-      var m = document.querySelector('meta[name="theme-color"]');
-      if (m) m.setAttribute("content", t === "dark" ? "#0b1020" : "#f6f7fb");
-    } catch (e) {}
-  </script>
+  <script src="/assets/js/theme.js"></script>
+  <link rel="alternate" type="text/plain" title="LLMs Information" href="/llms.txt">
   <link rel="canonical" href="https://hybridstack.dpdns.org/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hybrid Stack">
@@ -29,22 +22,7 @@
   <meta name="twitter:title" content="Hybrid Stack — Product engineering studio">
   <meta name="twitter:description" content="Product engineering studio for web apps, PWAs and desktop tools. Build. Ship. Iterate.">
   <meta name="twitter:image" content="https://hybridstack.dpdns.org/assets/img/og-cover.png">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Hybrid Stack",
-    "url": "https://hybridstack.dpdns.org/",
-    "description": "Product engineering studio for web apps, PWAs and desktop tools.",
-    "email": "hello@hybridstack.dpdns.org",
-    "founder": { "@type": "Person", "name": "Tariq Mahmood" },
-    "sameAs": [
-      "https://github.com/HybridStack",
-      "https://x.com/hybrid_stack",
-      "https://www.linkedin.com/in/chtariq"
-    ]
-  }
-  </script>
+  <script src="/assets/js/schema.js" defer></script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -54,7 +32,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261209n">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261209o">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
@@ -460,6 +438,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="assets/js/main.js?v=20261209n" defer></script>
+  <script src="assets/js/main.js?v=20261209o" defer></script>
 </body>
 </html>

@@ -278,7 +278,7 @@
         showToast("Opening your email app instead — please press Send there");
       }
 
-      fetch("https://hybridstack-contact.tariq51257.workers.dev", {
+      fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

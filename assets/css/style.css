@@ -725,7 +725,7 @@ img, svg { display: block; }
 }
 
 /* ---------- Legal / privacy page ---------- */
-.legal { background: var(--bg); }
+.legal { background: var(--bg); padding-top: 150px; }
 .legal-inner { max-width: 780px; }
 .legal-meta { color: var(--muted); font-size: .84rem; margin: 10px 0 46px; }
 .legal-body h2 {
