@@ -453,6 +453,13 @@ img, svg { display: block; }
 .contact-qr-email { font-size: .68rem; }
 .contact-qr-email .social-name { overflow-wrap: anywhere; font-size: .68rem; }
 .contact-qr-email .social-badge { width: 20px; height: 20px; }
+.email-action-icons { display: flex; flex-direction: column; align-items: center; gap: 3px; flex: 0 0 auto; }
+.copy-badge {
+  width: 18px; height: 18px; display: grid; place-items: center; flex: 0 0 auto;
+  border-radius: 5px; background: rgba(169, 156, 255, .2); color: #a99cff;
+}
+.copy-badge svg { width: 11px; height: 11px; display: block; }
+:root:not([data-theme="dark"]) .copy-badge { background: rgba(91, 75, 239, .12); color: #5b4bef; }
 .contact-summary { margin: 14px 0 0; font-size: .82rem; line-height: 1.6; color: var(--on-dark-muted); }
 .social-name { display: inline-flex; align-items: center; gap: 12px; }
 .social-badge {
@@ -584,6 +591,8 @@ img, svg { display: block; }
   .contact-qr-email { font-size: .58rem; }
   .contact-qr-email .social-name { font-size: .58rem; }
   .contact-qr-email .social-badge { width: 16px; height: 16px; }
+  .copy-badge { width: 14px; height: 14px; }
+  .copy-badge svg { width: 9px; height: 9px; }
   .contact-qr-action em { font-size: .62rem; }
   .email-button { font-size: .78rem; padding-inline: 16px; gap: 8px; }
 }
