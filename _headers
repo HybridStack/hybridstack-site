@@ -9,7 +9,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  # HSTS is managed at the Cloudflare edge to avoid duplicate headers.
 
 /.well-known/mcp
   Content-Type: application/json; charset=utf-8
