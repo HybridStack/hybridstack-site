@@ -513,9 +513,8 @@ img, svg { display: block; }
 
 /* ---------- Floating actions ---------- */
 .floating-actions {
-  position: fixed; left: 50%; right: auto; bottom: 200px; z-index: 140;
-  transform: translateX(-50%);
-  display: flex; flex-direction: row; gap: 18px;
+  position: fixed; right: 22px; left: auto; bottom: 200px; z-index: 140;
+  display: flex; flex-direction: column; gap: 18px;
 }
 .floating-button {
   width: 46px; height: 46px; display: grid; place-items: center;
@@ -530,7 +529,7 @@ img, svg { display: block; }
 .floating-whatsapp:hover { background: rgba(37, 211, 102, .72); }
 .floating-top:hover { background: rgba(91, 75, 239, .72); }
 @media (max-width: 480px) {
-  .floating-actions { bottom: 190px; gap: 16px; }
+  .floating-actions { right: 14px; bottom: 190px; gap: 16px; }
   .floating-button { width: 42px; height: 42px; }
   .floating-button svg { width: 20px; height: 20px; }
 }
