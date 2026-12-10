@@ -367,7 +367,7 @@ img, svg { display: block; }
 /* ---------- Contact ---------- */
 .contact {
   position: relative; overflow: hidden; color: var(--on-dark);
-  padding: 48px 0 48px;
+  padding: 48px 0 16px;
   background:
     radial-gradient(ellipse at 85% 15%, rgba(91, 75, 239, .28), transparent 50%),
     linear-gradient(135deg, #0b1020, #101733 65%, #0b1020);
@@ -382,6 +382,12 @@ img, svg { display: block; }
 }
 .contact-inner { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; }
 .contact-form-panel { align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.contact-footer {
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .1);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+}
+.contact-footer p { margin: 0; font-size: .8rem; }
+:root:not([data-theme="dark"]) .contact-footer { border-top-color: rgba(16, 24, 40, .1); }
 .contact h2 { margin: 0 0 22px; font-family: "Space Grotesk", sans-serif; font-size: clamp(2.2rem, 4.6vw, 3.7rem); line-height: 1.08; letter-spacing: -.045em; }
 .contact h2 span { color: #a99cff; }
 .contact-copy > p:not(.eyebrow) { max-width: 480px; color: var(--on-dark-muted); margin: 0 0 22px; }
@@ -507,8 +513,9 @@ img, svg { display: block; }
 
 /* ---------- Floating actions ---------- */
 .floating-actions {
-  position: fixed; right: 22px; bottom: 22px; z-index: 140;
-  display: flex; flex-direction: column; gap: 10px;
+  position: fixed; left: 50%; right: auto; bottom: 200px; z-index: 140;
+  transform: translateX(-50%);
+  display: flex; flex-direction: row; gap: 18px;
 }
 .floating-button {
   width: 46px; height: 46px; display: grid; place-items: center;
@@ -523,7 +530,7 @@ img, svg { display: block; }
 .floating-whatsapp:hover { background: rgba(37, 211, 102, .72); }
 .floating-top:hover { background: rgba(91, 75, 239, .72); }
 @media (max-width: 480px) {
-  .floating-actions { right: 14px; bottom: 14px; gap: 8px; }
+  .floating-actions { bottom: 190px; gap: 16px; }
   .floating-button { width: 42px; height: 42px; }
   .floating-button svg { width: 20px; height: 20px; }
 }
@@ -551,7 +558,7 @@ img, svg { display: block; }
   .product-grid,
   .build-grid,
   .work-grid { grid-template-columns: repeat(2, 1fr); }
-  .contact { padding: 40px 0 40px; }
+  .contact { padding: 40px 0 14px; }
   .contact-inner { grid-template-columns: 1fr; gap: 34px; }
   .contact-form-panel { width: 100%; }
 }
@@ -582,7 +589,7 @@ img, svg { display: block; }
   .capability-panel { padding: 8px 20px; }
   .capability { gap: 14px; }
   .hero-stats span { font-size: .74rem; }
-  .contact { padding: 34px 0 34px; }
+  .contact { padding: 34px 0 14px; }
 }
 @media (max-width: 360px) {
   .contact-copy, .contact-form-panel { min-width: 0; }
@@ -609,7 +616,7 @@ img, svg { display: block; }
   #work .work-links { margin-top: 12px; padding-top: 10px; }
   .contact-qr-card { margin-top: 14px; padding: 10px; gap: 10px; }
   .contact-qr-card img { width: 88px; height: 88px; padding: 5px; }
-  .contact { padding-top: 44px; padding-bottom: 44px; }
+  .contact { padding-top: 44px; padding-bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
