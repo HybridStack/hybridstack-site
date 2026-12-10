@@ -384,7 +384,8 @@ img, svg { display: block; }
 .contact-form-panel { align-self: stretch; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
 .contact-footer {
   margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .1);
-  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center;
+  display: flex; flex-direction: row; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 16px; text-align: center;
 }
 .contact-footer p { margin: 0; font-size: .8rem; }
 :root:not([data-theme="dark"]) .contact-footer { border-top-color: rgba(16, 24, 40, .1); }
@@ -589,6 +590,8 @@ img, svg { display: block; }
   .capability { gap: 14px; }
   .hero-stats span { font-size: .74rem; }
   .contact { padding: 34px 0 14px; }
+  .contact-footer { gap: 10px; }
+  .contact-footer p { font-size: .72rem; }
 }
 @media (max-width: 360px) {
   .contact-copy, .contact-form-panel { min-width: 0; }
@@ -600,6 +603,9 @@ img, svg { display: block; }
   .copy-badge { width: 14px; height: 14px; }
   .copy-badge svg { width: 9px; height: 9px; }
   .contact-qr-action em { font-size: .62rem; }
+  .contact-footer { gap: 6px; }
+  .contact-footer .brand-name { font-size: .82rem; }
+  .contact-footer p { font-size: .62rem; }
   .email-button { font-size: .78rem; padding-inline: 16px; gap: 8px; }
 }
 @media (min-width: 901px) and (max-height: 980px) {
