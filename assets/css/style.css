@@ -533,16 +533,17 @@ img, svg { display: block; }
 .floating-whatsapp:hover { background: rgba(37, 211, 102, .72); }
 .floating-top:hover { background: rgba(91, 75, 239, .72); }
 @media (max-width: 900px) {
-  /* Tablet/mobile: the contact form goes single-column and owns the bottom of
-     the page, so the floating social stack is removed instead of overlapping
-     or duplicating the form's own social row. */
-  .floating-actions-right { display: none; }
+  /* Tablet/mobile: keep the WhatsApp float visible in the bottom-right corner,
+     mirroring the back-to-top on the left, with extra page padding below the
+     form so neither button lands on the form row or the footer. */
   .floating-actions-left { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .floating-actions-right { right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
   .floating-button { width: 42px; height: 42px; }
   .floating-button svg { width: 19px; height: 19px; }
 }
 @media (max-width: 480px) {
   .floating-actions-left { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .floating-actions-right { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   .floating-button { width: 40px; height: 40px; }
   .floating-button svg { width: 18px; height: 18px; }
 }
