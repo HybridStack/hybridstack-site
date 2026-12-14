@@ -514,9 +514,12 @@ img, svg { display: block; }
 
 /* ---------- Floating actions ---------- */
 .floating-actions {
-  position: fixed; right: 22px; left: auto; bottom: 200px; z-index: 140;
-  display: flex; flex-direction: column; gap: 18px;
+  position: fixed; z-index: 140;
+  display: flex; flex-direction: column; gap: 14px;
 }
+/* Desktop: back-to-top pinned bottom-left, social/quick-contact stack bottom-right. */
+.floating-actions-left { left: 22px; right: auto; bottom: 22px; }
+.floating-actions-right { right: 22px; left: auto; bottom: 22px; }
 .floating-button {
   width: 46px; height: 46px; display: grid; place-items: center;
   border-radius: 50%; box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
@@ -529,10 +532,19 @@ img, svg { display: block; }
 .floating-top { background: rgba(91, 75, 239, .48); color: #fff; }
 .floating-whatsapp:hover { background: rgba(37, 211, 102, .72); }
 .floating-top:hover { background: rgba(91, 75, 239, .72); }
-@media (max-width: 480px) {
-  .floating-actions { right: 14px; bottom: 190px; gap: 16px; }
+@media (max-width: 900px) {
+  /* Tablet/mobile: the contact form goes single-column and owns the bottom of
+     the page, so the floating social stack is removed instead of overlapping
+     or duplicating the form's own social row. */
+  .floating-actions-right { display: none; }
+  .floating-actions-left { left: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
   .floating-button { width: 42px; height: 42px; }
-  .floating-button svg { width: 20px; height: 20px; }
+  .floating-button svg { width: 19px; height: 19px; }
+}
+@media (max-width: 480px) {
+  .floating-actions-left { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+  .floating-button { width: 40px; height: 40px; }
+  .floating-button svg { width: 18px; height: 18px; }
 }
 
 /* ---------- Reveal animation ---------- */
@@ -558,7 +570,7 @@ img, svg { display: block; }
   .product-grid,
   .build-grid,
   .work-grid { grid-template-columns: repeat(2, 1fr); }
-  .contact { padding: 40px 0 14px; }
+  .contact { padding: 40px 0 66px; }
   .contact-inner { grid-template-columns: 1fr; gap: 34px; }
   .contact-form-panel { width: 100%; }
 }
@@ -589,7 +601,7 @@ img, svg { display: block; }
   .capability-panel { padding: 8px 20px; }
   .capability { gap: 14px; }
   .hero-stats span { font-size: .74rem; }
-  .contact { padding: 34px 0 14px; }
+  .contact { padding: 34px 0 62px; }
   .contact-footer { gap: 10px; }
   .contact-footer p { font-size: .72rem; }
 }
@@ -761,7 +773,9 @@ img, svg { display: block; }
 .contact-form select option { color: #101828; background: #ffffff; }
 .contact-form textarea { resize: vertical; min-height: 76px; }
 .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.form-socials { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Desktop: Send message on the left, social buttons on the right. */
+.form-actions .button { flex: 0 0 auto; }
+.form-socials { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; margin-left: auto; }
 .form-actions .button { margin-top: 0; }
 .form-socials .social-button {
   width: 36px; height: 36px;
@@ -778,10 +792,11 @@ img, svg { display: block; }
   box-shadow: 0 4px 12px rgba(91, 75, 239, .14);
 }
 :root:not([data-theme="dark"]) .form-socials .social-button:hover { background: #5b4bef; border-color: #5b4bef; color: #fff; }
-@media (max-width: 520px) {
-  .form-actions { flex-direction: column; align-items: stretch; }
-  .form-socials { justify-content: center; }
+@media (max-width: 560px) {
+  /* Mobile: Send + social buttons stack at the bottom of the form. */
+  .form-actions { flex-direction: column; align-items: stretch; gap: 14px; }
   .form-actions .button { width: 100%; }
+  .form-socials { justify-content: center; margin-left: 0; }
 }
 .form-hint { display: block; font-size: .73rem; color: #7f8aa9; line-height: 1.5; }
 .inline-copy {
