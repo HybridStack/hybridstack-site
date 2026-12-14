@@ -18,6 +18,13 @@
 ## Full Context
 - [Full AI Context](https://hybridstack.dpdns.org/llms-full.txt): Expanded studio, service, work, contact, and policy details.
 
+## Machine-readable endpoints
+- [Studio profile](https://hybridstack.dpdns.org/api/v1/profile): JSON profile, stack, and contact details.
+- [Services](https://hybridstack.dpdns.org/api/v1/services): JSON service catalogue; filter with `?category=growth|build`.
+- [Case studies](https://hybridstack.dpdns.org/api/v1/case-studies): JSON list of shipped products.
+- [MCP endpoint](https://hybridstack.dpdns.org/mcp): Model Context Protocol (2025-06-18) over streamable HTTP, POST only. Read-only tools for profile, services, and case studies.
+- [MCP descriptor](https://hybridstack.dpdns.org/.well-known/mcp): Discovery document for the MCP endpoint.
+
 ## Contact & Policies
 - [Contact Form](https://hybridstack.dpdns.org/#contact)
 - [Email](mailto:hello@hybridstack.dpdns.org)
