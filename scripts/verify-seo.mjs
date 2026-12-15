@@ -150,7 +150,13 @@ for (const path of PAGES) {
 
     const text = visibleText(body);
     const hasBrand = /\bHybrid Stack\b/.test(text);
-    const badBrand = /\bHybridStack\b/.test(text);
+    // URLs and @handles legitimately use the unspaced form (github.com/HybridStack,
+    // @HybridStack) — strip them before looking for the split brand string.
+    const brandText = text
+      .replace(/\b(?:https?:\/\/|www\.)\S+/gi, " ")
+      .replace(/\bgithub\.com\/\S+/gi, " ")
+      .replace(/@HybridStack\b/g, " ");
+    const badBrand = /\bHybridStack\b/.test(brandText);
     record(hasBrand, `${path} visible text contains "Hybrid Stack"`);
     record(!badBrand, `${path} visible text has no split "HybridStack"`, badBrand ? "found HybridStack in text" : "");
 
