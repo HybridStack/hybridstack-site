@@ -1,0 +1,44 @@
+name: Quality Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly drift check against production (Mondays 06:00 UTC)
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static checks (links, anchors, placeholders)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  live:
+    name: Live SEO + brand verification
+    # Runs on PRs (drift check against the deployed site), weekly schedule and
+    # manual dispatch. Skipped on push-to-main because the deploy is still in
+    # flight at that moment; Cloudflare Workers Builds deploys on that push.
+    if: github.event_name == 'pull_request' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run verify:seo
+        env:
+          SITE_BASE: https://hybridstack.dpdns.org

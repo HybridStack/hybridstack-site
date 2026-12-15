@@ -1,0 +1,20 @@
+# Files in this repo that must NOT be uploaded as public static assets.
+# gitignore-style syntax, relative to the assets directory (the repo root).
+# Anything not listed here (index.html, 404.html, privacy/, assets/, _headers,
+# _redirects, .well-known/, robots.txt, sitemap.xml, llms*.txt, sw.js, ...) is served.
+
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+
+# Repo tooling and internal docs — never part of the public site
+wrangler.jsonc
+package.json
+package-lock.json
+scripts
+QUALITY-GATES.md
+DEPLOYMENT-GUIDE.md
+GITHUB-BROWSER-UPLOAD.md
