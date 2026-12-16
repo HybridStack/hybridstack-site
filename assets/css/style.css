@@ -1096,3 +1096,83 @@ img, svg { display: block; }
   .text-fill { background: none !important; -webkit-text-fill-color: CanvasText !important; color: CanvasText !important; }
   .acc-item { border-color: CanvasText; }
 }
+
+/* =========================================================
+   Ship plan — remaining effects
+   text scramble targets (h1 word · #build labels) ·
+   split-text + mask (#work heading · peek window · accordion visual) ·
+   liquid + ripple (single primary CTA)
+   Guardrails: reduced-motion fallbacks, content stays real HTML,
+   decorative layers are aria-hidden.
+   ========================================================= */
+
+/* ---------- Scramble targets ---------- */
+.status[data-scramble] { display: inline-block; white-space: pre; }
+.h1-scramble { display: inline-block; white-space: pre; }
+.contact-scramble { display: inline-block; white-space: pre; }
+/* The scramble spans inherit their line colour so only the accent line stays tinted.
+   Specificity (0,2,1) beats .contact h2 span (0,1,2). */
+.contact h2 .contact-scramble { color: inherit; }
+.contact h2 .contact-accent { color: #a99cff; }
+:root:not([data-theme="dark"]) .contact h2 .contact-scramble { color: inherit; }
+:root:not([data-theme="dark"]) .contact h2 .contact-accent { color: #5b4bef; }
+
+/* Keep the scrambled hero eyebrow inside narrow screens */
+@media (max-width: 480px) {
+  .hero-eyebrow { font-size: .6rem; letter-spacing: .11em; gap: 8px; }
+}
+
+/* ---------- Split-text + mask (#work heading) ---------- */
+.split-ready .split-w {
+  display: inline-block; overflow: hidden; vertical-align: bottom;
+  padding: .06em .04em .18em; margin: -.06em -.04em -.18em;
+}
+.split-ready .split-i {
+  display: inline-block; transform: translateY(115%);
+  transition: transform .95s var(--ease);
+  transition-delay: calc(var(--wi, 0) * 70ms);
+  will-change: transform;
+}
+.split-ready.is-in .split-i { transform: translateY(0); }
+
+/* Mask reveals on the #work visuals (the card "thumbnails") */
+.work-peek-window { clip-path: inset(0 0 0 0); transition: clip-path .5s var(--ease); }
+.work-peek:not(.is-on) .work-peek-window { clip-path: inset(0 0 100% 0); }
+@keyframes hs-acc-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.acc-item.is-open .acc-visual { animation: hs-acc-wipe .75s var(--ease) both; }
+
+/* ---------- Liquid + ripple CTA (hero primary button only) ---------- */
+.cta-liquid { position: relative; overflow: hidden; isolation: isolate; }
+.cta-liquid .cta-label { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 12px; }
+.cta-liquid .cta-fx {
+  position: absolute; inset: -22%; z-index: 0; border-radius: 14px; opacity: 0; pointer-events: none;
+  background:
+    linear-gradient(104deg, rgba(255, 255, 255, 0) 20%, rgba(255, 255, 255, .5) 26%, rgba(255, 255, 255, 0) 33%),
+    linear-gradient(104deg, rgba(255, 255, 255, 0) 54%, rgba(255, 255, 255, .34) 60%, rgba(255, 255, 255, 0) 67%),
+    linear-gradient(104deg, rgba(255, 255, 255, 0) 82%, rgba(255, 255, 255, .28) 88%, rgba(255, 255, 255, 0) 94%),
+    radial-gradient(60% 120% at 18% 28%, #b39bff 0%, rgba(179, 155, 255, 0) 60%),
+    linear-gradient(115deg, #6a5bff 0%, #4f46e5 45%, #2ea8ff 100%);
+  transition: opacity .35s ease;
+}
+.cta-liquid.is-liquid .cta-fx { opacity: 1; filter: url(#hs-liquid); }
+.cta-liquid .cta-ripples {
+  position: absolute; inset: 0; z-index: 1; overflow: hidden; border-radius: inherit; pointer-events: none;
+}
+.cta-ripple {
+  position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .26) 45%, rgba(255, 255, 255, 0) 70%);
+  opacity: .95; transform: scale(0);
+  animation: hs-ripple .72s var(--ease) forwards; pointer-events: none;
+}
+@keyframes hs-ripple { to { transform: scale(var(--rs, 26)); opacity: 0; } }
+
+/* SVG filter host (liquid layer only) */
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .split-ready .split-i { transform: none !important; transition: none !important; }
+  .work-peek-window { clip-path: none !important; transition: none !important; }
+  .acc-item.is-open .acc-visual { animation: none !important; }
+  .cta-liquid .cta-fx { display: none !important; }
+  .cta-ripple { display: none !important; }
+}

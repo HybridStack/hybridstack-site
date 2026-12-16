@@ -449,12 +449,17 @@
     window.addEventListener("scroll", function () { if (peekOn) hidePeek(); }, { passive: true });
   }
 
-  /* Text scramble: hero eyebrow settles into its real text after load */
+  /* Text scramble: hero eyebrow + <h1> word settle on load; #build labels settle on scroll into view */
   var scrambleEls = Array.prototype.slice.call(document.querySelectorAll("[data-scramble]"));
   if (scrambleEls.length && motionOK) {
     var GLYPHS = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&*+/<>";
     var scrambleRun = function (el) {
+      if (el.getAttribute("data-scrambling") === "1") return;
       var finalText = el.getAttribute("data-scramble") || el.textContent;
+      var box = el.getBoundingClientRect();
+      var lockWidth = box.width > 0 && (el.classList.contains("scramble") || el.hasAttribute("data-scramble-view"));
+      el.setAttribute("data-scrambling", "1");
+      if (lockWidth) el.style.width = Math.ceil(box.width) + "px";
       var startedAt = 0;
       var tick = function (ts) {
         if (!startedAt) startedAt = ts;
@@ -468,21 +473,152 @@
         }
         el.textContent = out;
         if (t < 1) window.requestAnimationFrame(tick);
-        else el.textContent = finalText;
+        else {
+          el.textContent = finalText;
+          el.style.width = "";
+          el.removeAttribute("data-scrambling");
+        }
       };
       window.requestAnimationFrame(tick);
     };
+    var scrambleSafe = function (el) {
+      try { scrambleRun(el); } catch (e) {
+        el.textContent = el.getAttribute("data-scramble") || el.textContent;
+        el.style.width = "";
+        el.removeAttribute("data-scrambling");
+      }
+    };
+    var loadScramble = scrambleEls.filter(function (el) { return !el.hasAttribute("data-scramble-view"); });
+    var viewScramble = scrambleEls.filter(function (el) { return el.hasAttribute("data-scramble-view"); });
     var startScramble = function () {
-      window.setTimeout(function () {
-        scrambleEls.forEach(function (el) {
-          try { scrambleRun(el); } catch (e) {
-            el.textContent = el.getAttribute("data-scramble") || el.textContent;
-          }
-        });
-      }, 140);
+      window.setTimeout(function () { loadScramble.forEach(scrambleSafe); }, 140);
     };
     if (document.readyState === "complete") startScramble();
     else window.addEventListener("load", startScramble);
+    if (viewScramble.length) {
+      if ("IntersectionObserver" in window) {
+        var scrambleObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              scrambleSafe(entry.target);
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -10% 0px", threshold: .6 });
+        viewScramble.forEach(function (el) { scrambleObserver.observe(el); });
+      } else {
+        viewScramble.forEach(scrambleSafe);
+      }
+    }
+  }
+
+  /* Split-text + mask: #work heading words rise out of a clipped line */
+  var splitEls = Array.prototype.slice.call(document.querySelectorAll("[data-split]"));
+  if (splitEls.length && motionOK) {
+    var splitWords = function (rootEl) {
+      var idx = 0;
+      var walk = function (node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (kid) {
+          if (kid.nodeType === 3) {
+            var parts = kid.nodeValue.split(/(\s+)/);
+            var frag = document.createDocumentFragment();
+            parts.forEach(function (part) {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              var w = document.createElement("span");
+              w.className = "split-w";
+              var i = document.createElement("span");
+              i.className = "split-i";
+              i.style.setProperty("--wi", String(idx++));
+              i.textContent = part;
+              w.appendChild(i);
+              frag.appendChild(w);
+            });
+            node.replaceChild(frag, kid);
+          } else if (kid.nodeType === 1 && kid.tagName !== "BR") {
+            walk(kid);
+          }
+        });
+      };
+      walk(rootEl);
+      rootEl.classList.add("split-ready");
+      return idx;
+    };
+    var splitArmed = [];
+    splitEls.forEach(function (el) { if (splitWords(el) > 0) splitArmed.push(el); });
+    if (splitArmed.length) {
+      if ("IntersectionObserver" in window) {
+        var splitObserver = new IntersectionObserver(function (entries, observer) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -10% 0px", threshold: .35 });
+        splitArmed.forEach(function (el) { splitObserver.observe(el); });
+      } else {
+        splitArmed.forEach(function (el) { el.classList.add("is-in"); });
+      }
+    }
+  }
+
+  /* Liquid + ripple: one element only — the hero primary CTA */
+  var liquidCta = document.querySelector("[data-liquid]");
+  if (liquidCta && motionOK) {
+    var rippleHost = liquidCta.querySelector(".cta-ripples");
+    var turbEl = document.getElementById("hs-turb");
+    var dispEl = document.getElementById("hs-disp");
+    var liquidRaf = 0, liquidStart = 0, liquidOn = false;
+    var liquidFrame = function (ts) {
+      if (!liquidOn) { liquidRaf = 0; return; }
+      if (!liquidStart) liquidStart = ts;
+      var t = (ts - liquidStart) / 1000;
+      if (turbEl) turbEl.setAttribute("baseFrequency", (0.014 + Math.sin(t * 1.9) * 0.006).toFixed(4) + " " + (0.022 + Math.cos(t * 1.4) * 0.008).toFixed(4));
+      if (dispEl) dispEl.setAttribute("scale", (16 + Math.sin(t * 2.6) * 6).toFixed(1));
+      liquidRaf = window.requestAnimationFrame(liquidFrame);
+    };
+    var liquidEnter = function () {
+      if (!finePointer) return;
+      liquidOn = true; liquidStart = 0;
+      liquidCta.classList.add("is-liquid");
+      if (!liquidRaf) liquidRaf = window.requestAnimationFrame(liquidFrame);
+    };
+    var liquidLeave = function () {
+      liquidOn = false;
+      liquidCta.classList.remove("is-liquid");
+    };
+    var spawnRipple = function (e) {
+      if (!rippleHost) return;
+      var r = liquidCta.getBoundingClientRect();
+      var hasPoint = e && typeof e.clientX === "number" && (e.clientX || e.clientY);
+      var x = hasPoint ? e.clientX - r.left : r.width / 2;
+      var y = hasPoint ? e.clientY - r.top : r.height / 2;
+      var dx = Math.max(x, r.width - x), dy = Math.max(y, r.height - y);
+      var rip = document.createElement("span");
+      rip.className = "cta-ripple";
+      rip.style.left = Math.round(x) + "px";
+      rip.style.top = Math.round(y) + "px";
+      rip.style.setProperty("--rs", String(Math.ceil((Math.sqrt(dx * dx + dy * dy) * 2) / 12) + 1));
+      rippleHost.appendChild(rip);
+      var drop = function () { if (rip.parentNode) rip.parentNode.removeChild(rip); };
+      rip.addEventListener("animationend", drop);
+      window.setTimeout(drop, 1100);
+    };
+    liquidCta.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "touch") return;
+      liquidEnter();
+      spawnRipple(e);
+    });
+    liquidCta.addEventListener("pointerleave", liquidLeave);
+    liquidCta.addEventListener("pointerdown", function (e) { spawnRipple(e); });
+    liquidCta.addEventListener("focus", function () {
+      if (!finePointer) return;
+      liquidOn = true; liquidStart = 0;
+      liquidCta.classList.add("is-liquid");
+      if (!liquidRaf) liquidRaf = window.requestAnimationFrame(liquidFrame);
+    });
+    liquidCta.addEventListener("blur", liquidLeave);
   }
 
 })();
