@@ -621,4 +621,60 @@
     liquidCta.addEventListener("blur", liquidLeave);
   }
 
+  /* Ambient replay: keep the motion effects visible by replaying one on-screen
+     effect at a time. Paused when the tab is hidden; disabled under reduced motion. */
+  if (motionOK) {
+    var loopItems = [];
+    scrambleEls.forEach(function (el) { loopItems.push({ el: el, kind: "scramble" }); });
+    if (typeof splitArmed !== "undefined") {
+      splitArmed.forEach(function (el) { loopItems.push({ el: el, kind: "split" }); });
+    }
+    if (liquidCta) loopItems.push({ el: liquidCta, kind: "liquid" });
+
+    var onScreen = [];
+    if ("IntersectionObserver" in window) {
+      var loopObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var item = null;
+          for (var i = 0; i < loopItems.length; i++) {
+            if (loopItems[i].el === entry.target) { item = loopItems[i]; break; }
+          }
+          if (!item) return;
+          var at = onScreen.indexOf(item);
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+            if (at === -1) onScreen.push(item);
+          } else if (at !== -1) {
+            onScreen.splice(at, 1);
+          }
+        });
+      }, { threshold: [0, 0.2, 0.5] });
+      loopItems.forEach(function (item) { loopObserver.observe(item.el); });
+    }
+
+    var replayFx = function (item) {
+      if (!item) return;
+      if (item.kind === "scramble") {
+        if (item.el.getAttribute("data-scrambling") !== "1") scrambleSafe(item.el);
+      } else if (item.kind === "split") {
+        item.el.classList.remove("is-in");
+        void item.el.offsetWidth;
+        item.el.classList.add("is-in");
+        var peekLoop = document.querySelector(".work-peek");
+        if (peekLoop) { peekLoop.classList.remove("is-on"); window.setTimeout(function () { peekLoop.classList.add("is-on"); }, 140); }
+      } else if (item.kind === "liquid") {
+        liquidEnter();
+        spawnRipple(null);
+        window.setTimeout(liquidLeave, 1300);
+      }
+    };
+
+    var loopCursor = 0;
+    window.hsMotionLoop = true;
+    window.setInterval(function () {
+      if (document.hidden || window.hsMotionLoop === false || !onScreen.length) return;
+      replayFx(onScreen[loopCursor % onScreen.length]);
+      loopCursor++;
+    }, 2200);
+  }
+
 })();

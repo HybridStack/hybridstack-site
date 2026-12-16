@@ -875,13 +875,6 @@ img, svg { display: block; }
    reduced-motion fallbacks, content stays real HTML.
    ========================================================= */
 
-/* ---------- Hero eyebrow (text scramble target) ---------- */
-.hero-eyebrow {
-  margin: 0 0 16px; font-family: "DM Mono", monospace; font-size: .74rem;
-  letter-spacing: .18em; text-transform: uppercase; color: #a99cff;
-  display: flex; align-items: center; gap: 10px;
-}
-.scramble { display: inline-block; white-space: pre; }
 
 /* ---------- Stacking case-study cards ---------- */
 .work-stack { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
@@ -1117,10 +1110,6 @@ img, svg { display: block; }
 :root:not([data-theme="dark"]) .contact h2 .contact-scramble { color: inherit; }
 :root:not([data-theme="dark"]) .contact h2 .contact-accent { color: #5b4bef; }
 
-/* Keep the scrambled hero eyebrow inside narrow screens */
-@media (max-width: 480px) {
-  .hero-eyebrow { font-size: .6rem; letter-spacing: .11em; gap: 8px; }
-}
 
 /* ---------- Split-text + mask (#work heading) ---------- */
 .split-ready .split-w {
