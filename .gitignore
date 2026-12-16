@@ -12,3 +12,6 @@ shots/
 node_modules/
 .env
 .env.local
+
+# Local wrangler cache (excluded from public assets too)
+.wrangler/
