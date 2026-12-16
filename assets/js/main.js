@@ -171,6 +171,16 @@
         // silent fallback; site still works normally
       });
     });
+    // If a new service worker takes over an already-loaded page (i.e. the
+    // visitor had an older cached build), reload once so the fresh JS/CSS
+    // actually apply instead of the stale cached copies.
+    var hadController = !!navigator.serviceWorker.controller;
+    var refreshed = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || refreshed) { hadController = true; return; }
+      refreshed = true;
+      window.location.reload();
+    });
   }
 
   /* ---------- Copy email + toast ---------- */

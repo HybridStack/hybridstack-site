@@ -1,9 +1,9 @@
 /* Hybrid Stack — offline-capable service worker (v2) */
-const CACHE_NAME = "hybridstack-v25";
+const CACHE_NAME = "hybridstack-v26";
 const PRECACHE_URLS = [
   "/",
-  "/assets/css/style.css?v=20261216e",
-  "/assets/js/main.js?v=20261216e",
+  "/assets/css/style.css?v=20261216f",
+  "/assets/js/main.js?v=20261216f",
   "/assets/js/theme.js",
   "/assets/js/schema.js",
   "/assets/img/favicon.svg",
